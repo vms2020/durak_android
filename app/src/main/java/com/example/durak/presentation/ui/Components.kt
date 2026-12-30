@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.durak.domain.model.ChatMessage
@@ -200,3 +201,29 @@ fun ChatPanel(
 private fun formatTime(millis: Long): String = runCatching {
     SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(millis))
 }.getOrDefault("")
+
+@Composable
+fun TrumpSuit(suit: String?) {
+    if (suit.isNullOrBlank()) {
+        Text("—", style = MaterialTheme.typography.bodySmall)
+        return
+    }
+
+    val isRed = suit == "♥" || suit == "♦"
+
+    // Красный — фиксированный, читается на любом фоне.
+    // Чёрный берём из темы: в dark это светло-серый onBackground, в light — тёмный.
+    val color = if (isRed) {
+        Color(0xFFE53935)                 // Material Red 600
+    } else {
+        MaterialTheme.colorScheme.onBackground
+    }
+
+    Text(
+        text = "$suit\uFE0E",              // ← text presentation, не эмодзи
+        color = color,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold
+    )
+}
+

@@ -1,5 +1,6 @@
 package com.example.durak.presentation.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,8 +20,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.durak.presentation.DurakUiState
+import com.example.durak.presentation.theme.DurakTheme
 
 @Composable
 fun GameScreen(
@@ -81,12 +84,25 @@ fun GameScreen(
                 }
             }
 
-        Text(
-            text = "Колода: ${game.deckCount} · " +
-                "Козырь: ${game.trumpSuit ?: "—"} · " +
-                "Лимит: ${game.table.size}/${game.attackLimit}",
-            style = MaterialTheme.typography.bodySmall
-        )
+//        Text(
+//            text = "Колода: ${game.deckCount} · " +
+//                "Козырь: ${game.trumpSuit ?: "—"} · " +
+//                "Лимит: ${game.table.size}/${game.attackLimit}",
+//            style = MaterialTheme.typography.bodySmall
+//        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = "Колода: ${game.deckCount} · " +
+                        "Лимит: ${game.table.size}/${game.attackLimit} · Козырь:",
+                style = MaterialTheme.typography.bodySmall
+            )
+            TrumpSuit(game.trumpSuit)
+        }
 
         Text(
             text = game.message,
@@ -168,5 +184,36 @@ fun GameScreen(
         )
 
         ChatPanel(messages = state.chat, onSend = onSendChat)
+    }
+}
+
+
+@Preview(name = "Light", showBackground = true, backgroundColor = 0xFFF7F7F2)
+@Composable
+private fun TrumpLight() {
+    DurakTheme(darkTheme = false) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf("♥", "♦", "♣", "♠").forEach { TrumpSuit(it) }
+        }
+    }
+}
+
+@Preview(name = "Dark", showBackground = true, backgroundColor = 0xFF1A1C19)
+@Composable
+private fun TrumpDark() {
+    DurakTheme(darkTheme = true) {
+        Row(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.background)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf("♥", "♦", "♣", "♠").forEach { TrumpSuit(it) }
+        }
     }
 }
