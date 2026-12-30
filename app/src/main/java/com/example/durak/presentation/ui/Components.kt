@@ -31,9 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.example.durak.R
 import com.example.durak.domain.model.ChatMessage
 import com.example.durak.domain.model.Player
 import java.text.SimpleDateFormat
@@ -78,7 +81,7 @@ fun PlayingCard(
             AsyncImage(
                 model = model,
                 contentDescription = when {
-                    faceDown -> "card back"
+                    faceDown -> stringResource(R.string.card_back)
                     card != null -> "${card.rank}${card.suit}"
                     else -> null
                 },
@@ -103,6 +106,15 @@ fun PlayerRow(
     youId: String,
     role: String? = null
 ) {
+    val youSuffix = stringResource(R.string.player_you_suffix)
+    val hostBadge = stringResource(R.string.player_host_badge)
+    val offline = stringResource(R.string.player_offline)
+    val cardWord = pluralStringResource(
+        R.plurals.card,
+        player.handCount,
+        player.handCount
+    )
+
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -123,16 +135,16 @@ fun PlayerRow(
             Text(
                 text = buildString {
                     append(player.name)
-                    if (player.id == youId) append(" (вы)")
-                    if (player.isHost) append(" ★")
+                    if (player.id == youId) append(" ").append(youSuffix)
+                    if (player.isHost) append(" ").append(hostBadge)
                 },
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
                 text = buildString {
-                    append("${player.handCount} карт")
-                    if (!player.online) append(" · не в сети")
-                    if (!role.isNullOrBlank()) append(" · $role")
+                    append(cardWord)
+                    if (!player.online) append(" · ").append(offline)
+                    if (!role.isNullOrBlank()) append(" · ").append(role)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -153,12 +165,12 @@ fun ChatPanel(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            text = "Чат комнаты",
+            text = stringResource(R.string.chat_title),
             style = MaterialTheme.typography.titleMedium
         )
         if (messages.isEmpty()) {
             Text(
-                text = "Сообщений пока нет",
+                text = stringResource(R.string.chat_empty),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -181,7 +193,7 @@ fun ChatPanel(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.weight(1f),
-                label = { Text("Сообщение") },
+                label = { Text(stringResource(R.string.chat_input_label)) },
                 maxLines = 3
             )
             Spacer(Modifier.width(8.dp))
@@ -193,7 +205,7 @@ fun ChatPanel(
                         text = ""
                     }
                 }
-            ) { Text("Отправить") }
+            ) { Text(stringResource(R.string.chat_send)) }
         }
     }
 }
@@ -205,7 +217,7 @@ private fun formatTime(millis: Long): String = runCatching {
 @Composable
 fun TrumpSuit(suit: String?) {
     if (suit.isNullOrBlank()) {
-        Text("—", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.no_suit), style = MaterialTheme.typography.bodySmall)
         return
     }
 
@@ -226,4 +238,3 @@ fun TrumpSuit(suit: String?) {
         fontWeight = FontWeight.Bold
     )
 }
-

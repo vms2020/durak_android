@@ -16,9 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.durak.R
 import com.example.durak.presentation.DurakUiState
 
 @Composable
@@ -44,7 +46,7 @@ fun LobbyScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Комната",
+                    text = stringResource(R.string.room_label),
                     style = MaterialTheme.typography.labelMedium
                 )
                 Text(
@@ -53,15 +55,15 @@ fun LobbyScreen(
                     fontWeight = FontWeight.Bold
                 )
             }
-            TextButton(onClick = onLeave) { Text("Выйти") }
+            TextButton(onClick = onLeave) { Text(stringResource(R.string.leave)) }
         }
 
         TextButton(onClick = { clipboard.setText(AnnotatedString(room.roomCode)) }) {
-            Text("Копировать код")
+            Text(stringResource(R.string.copy_code))
         }
 
         Text(
-            text = "Игроки ${room.players.size}/${room.capacity}",
+            text = stringResource(R.string.players_count, room.players.size, room.capacity),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -75,10 +77,10 @@ fun LobbyScreen(
                 enabled = room.players.size >= 2,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Начать игру")
+                Text(stringResource(R.string.start_game))
             }
         } else {
-            Text("Ожидаем, пока создатель комнаты начнёт игру…")
+            Text(stringResource(R.string.waiting_for_host))
         }
 
         ChatPanel(messages = state.chat, onSend = onSendChat)

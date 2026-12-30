@@ -21,8 +21,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.durak.R
 import com.example.durak.presentation.DurakUiState
 import com.example.durak.presentation.theme.DurakTheme
 
@@ -57,19 +59,19 @@ fun GameScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Комната ${room.roomCode}",
+                text = stringResource(R.string.room_title, room.roomCode),
                 style = MaterialTheme.typography.titleLarge
             )
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = onLeave) { Text("Выйти") }
+            TextButton(onClick = onLeave) { Text(stringResource(R.string.leave)) }
         }
 
         room.players
             .filter { it.id != you }
             .forEach { player ->
                 val role = when (player.id) {
-                    game.attackerId -> "атакует"
-                    game.defenderId -> "защищается"
+                    game.attackerId -> stringResource(R.string.role_attacker)
+                    game.defenderId -> stringResource(R.string.role_defender)
                     else -> null
                 }
                 Column {
@@ -91,8 +93,12 @@ fun GameScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "Колода: ${game.deckCount} · " +
-                        "Лимит: ${game.table.size}/${game.attackLimit} · Козырь:",
+                text = stringResource(
+                    R.string.game_status,
+                    game.deckCount,
+                    game.table.size,
+                    game.attackLimit
+                ),
                 style = MaterialTheme.typography.bodySmall
             )
             TrumpSuit(game.trumpSuit)
@@ -104,7 +110,7 @@ fun GameScreen(
         )
 
         if (game.table.isEmpty()) {
-            Text("Стол пуст")
+            Text(stringResource(R.string.table_empty))
         }
 
         game.table.forEach { pair ->
@@ -116,11 +122,11 @@ fun GameScreen(
                 if (pair.defense != null) {
                     PlayingCard(card = pair.defense, small = true)
                 } else {
-                    Text("—")
+                    Text(stringResource(R.string.no_suit))
                 }
                 if (isDefender && pair.defense == null && selected != null) {
                     FilledTonalButton(onClick = { onDefend(pair.id) }) {
-                        Text("Побить")
+                        Text(stringResource(R.string.defend))
                     }
                 }
             }
@@ -129,33 +135,33 @@ fun GameScreen(
         if (game.phase == "finished") {
             Text(
                 text = when {
-                    game.draw -> "Ничья"
-                    game.durakId == you -> "Вы — дурак"
-                    else -> "Вы победили"
+                    game.draw -> stringResource(R.string.draw)
+                    game.durakId == you -> stringResource(R.string.you_are_durak)
+                    else -> stringResource(R.string.you_won)
                 },
                 style = MaterialTheme.typography.headlineSmall
             )
         } else {
             if (game.phase == "attack" && isAttacker && selected != null) {
-                Button(onClick = onAttack) { Text("Атаковать") }
+                Button(onClick = onAttack) { Text(stringResource(R.string.attack)) }
             }
             if (game.phase == "defense" && isDefender) {
-                OutlinedButton(onClick = onTake) { Text("Беру") }
+                OutlinedButton(onClick = onTake) { Text(stringResource(R.string.take)) }
             }
             if (game.phase == "defense" && !isDefender && selected != null) {
-                Button(onClick = onThrow) { Text("Подкинуть") }
+                Button(onClick = onThrow) { Text(stringResource(R.string.throw_in)) }
             }
             if (game.phase == "defense" &&
                 !isDefender &&
                 game.table.isNotEmpty() &&
                 game.table.all { it.defense != null }
             ) {
-                OutlinedButton(onClick = onDone) { Text("Бито") }
+                OutlinedButton(onClick = onDone) { Text(stringResource(R.string.done)) }
             }
         }
 
         Text(
-            text = "Ваши карты (${game.hand.size})",
+            text = stringResource(R.string.your_cards, game.hand.size),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -174,7 +180,7 @@ fun GameScreen(
         }
 
         Text(
-            text = "Выберите карту. Для защиты нажмите «Побить» у нужной атаки.",
+            text = stringResource(R.string.card_action_hint),
             style = MaterialTheme.typography.bodySmall
         )
 

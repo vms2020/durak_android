@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Дурак</string>
+
+    <!-- Entry screen -->
+    <string name="app_title">Подкидной дурак</string>
+    <string name="entry_subtitle">Android-клиент для durak_web</string>
+    <string name="server_url_label">Адрес сервера</string>
+    <string name="player_name_label">Ваше имя</string>
+    <string name="player_count_label">Количество игроков</string>
+    <string name="create_room">Создать комнату</string>
+    <string name="or_separator">— или —</string>
+    <string name="room_code_label">Код комнаты</string>
+    <string name="join_room">Войти в комнату</string>
+    <string name="reconnect_to_room">Вернуться в прошлую комнату</string>
+    <string name="server_hint">Эмулятор: ws://10.0.2.2:8080 · устройство: ws://&lt;IP-компьютера&gt;:8080</string>
+
+    <!-- Lobby -->
+    <string name="room_label">Комната</string>
+    <string name="leave">Выйти</string>
+    <string name="copy_code">Копировать код</string>
+    <string name="players_count">Игроки %1$d/%2$d</string>
+    <string name="start_game">Начать игру</string>
+    <string name="waiting_for_host">Ожидаем, пока создатель комнаты начнёт игру…</string>
+
+    <!-- Game -->
+    <string name="room_title">Комната %1$s</string>
+    <string name="role_attacker">атакует</string>
+    <string name="role_defender">защищается</string>
+    <string name="game_status">Колода: %1$d · Лимит: %2$d/%3$d · Козырь:</string>
+    <string name="table_empty">Стол пуст</string>
+    <string name="defend">Побить</string>
+    <string name="draw">Ничья</string>
+    <string name="you_are_durak">Вы — дурак</string>
+    <string name="you_won">Вы победили</string>
+    <string name="attack">Атаковать</string>
+    <string name="take">Беру</string>
+    <string name="throw_in">Подкинуть</string>
+    <string name="done">Бито</string>
+    <string name="your_cards">Ваши карты (%1$d)</string>
+    <string name="card_action_hint">Выберите карту. Для защиты нажмите «Побить» у нужной атаки.</string>
+    <string name="no_suit">—</string>
+
+    <!-- Players -->
+    <string name="player_you_suffix">(вы)</string>
+    <string name="player_host_badge">★</string>
+    <string name="player_offline">не в сети</string>
+    <string name="card_back">Рубашка</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Чат комнаты</string>
+    <string name="chat_empty">Сообщений пока нет</string>
+    <string name="chat_input_label">Сообщение</string>
+    <string name="chat_send">Отправить</string>
+
+    <!-- Errors -->
+    <string name="error_enter_name">Введите имя</string>
+    <string name="error_enter_name_and_code">Введите имя и код комнаты</string>
+    <string name="error_no_saved_session">Сохранённая сессия не найдена</string>
+    <string name="error_connect_failed">Не удалось подключиться</string>
+    <string name="error_reconnect_failed">Не удалось восстановить сессию</string>
+    <string name="error_start_failed">Не удалось начать игру</string>
+    <string name="error_chat_send_failed">Не удалось отправить сообщение</string>
+    <string name="error_action_failed">Ошибка действия</string>
+    <string name="error_connection">Ошибка соединения</string>
+    <string name="error_no_connection">Нет соединения с сервером</string>
+
+    <!-- Plurals -->
+    <plurals name="card">
+        <item quantity="one">%d карта</item>
+        <item quantity="few">%d карты</item>
+        <item quantity="many">%d карт</item>
+        <item quantity="other">%d карт</item>
+    </plurals>
+</resources>

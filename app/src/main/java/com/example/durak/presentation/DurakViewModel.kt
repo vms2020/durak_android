@@ -1,11 +1,14 @@
 package com.example.durak.presentation
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.durak.R
 import com.example.durak.domain.model.GameAction
 import com.example.durak.domain.model.ServerEvent
 import com.example.durak.domain.usecase.DurakUseCases
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +18,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DurakViewModel @Inject constructor(
-    private val useCases: DurakUseCases
+    private val useCases: DurakUseCases,
+    @ApplicationContext private val appContext: Context
 ) : ViewModel() {
 
     private val savedSession = useCases.loadSession()
@@ -41,7 +45,7 @@ class DurakViewModel @Inject constructor(
 
     fun onNameChange(value: String) {
         _uiState.update { it.copy(name = value) }
-        useCases.savePlayerName(value)               // ← сохраняем на каждое изменение
+        useCases.savePlayerName(value)
     }
 
     fun onCapacityChange(value: Int) =
@@ -52,7 +56,9 @@ class DurakViewModel @Inject constructor(
 
     fun createRoom() {
         val state = _uiState.value
-        if (state.name.isBlank()) return setError("Введите имя")
+        if (state.name.isBlank()) {
+            return setError(appContext.getString(R.string.error_enter_name))
+        }
         useCases.savePlayerName(state.name)
         _uiState.update { it.copy(isConnecting = true, error = null) }
         viewModelScope.launch {
@@ -62,7 +68,9 @@ class DurakViewModel @Inject constructor(
                     name = state.name.trim(),
                     capacity = state.capacity
                 )
-            }.onFailure { setError(it.message ?: "Не удалось подключиться") }
+            }.onFailure {
+                setError(it.message ?: appContext.getString(R.string.error_connect_failed))
+            }
         }
     }
 
@@ -70,7 +78,7 @@ class DurakViewModel @Inject constructor(
         val state = _uiState.value
         val code = state.roomCodeInput.trim().uppercase()
         if (state.name.isBlank() || code.isBlank()) {
-            return setError("Введите имя и код комнаты")
+            return setError(appContext.getString(R.string.error_enter_name_and_code))
         }
         _uiState.update { it.copy(isConnecting = true, error = null) }
         viewModelScope.launch {
@@ -80,13 +88,15 @@ class DurakViewModel @Inject constructor(
                     name = state.name.trim(),
                     code = code
                 )
-            }.onFailure { setError(it.message ?: "Не удалось подключиться") }
+            }.onFailure {
+                setError(it.message ?: appContext.getString(R.string.error_connect_failed))
+            }
         }
     }
 
     fun reconnect() {
         val session = useCases.loadSession()
-            ?: return setError("Сохранённая сессия не найдена")
+            ?: return setError(appContext.getString(R.string.error_no_saved_session))
         _uiState.update {
             it.copy(
                 isConnecting = true,
@@ -96,14 +106,18 @@ class DurakViewModel @Inject constructor(
         }
         viewModelScope.launch {
             runCatching { useCases.reconnect(session) }
-                .onFailure { setError(it.message ?: "Не удалось восстановить сессию") }
+                .onFailure {
+                    setError(it.message ?: appContext.getString(R.string.error_reconnect_failed))
+                }
         }
     }
 
     fun startGame() {
         viewModelScope.launch {
             runCatching { useCases.startGame() }
-                .onFailure { setError(it.message ?: "Не удалось начать игру") }
+                .onFailure {
+                    setError(it.message ?: appContext.getString(R.string.error_start_failed))
+                }
         }
     }
 
@@ -128,7 +142,9 @@ class DurakViewModel @Inject constructor(
         if (value.isEmpty()) return
         viewModelScope.launch {
             runCatching { useCases.chat(value) }
-                .onFailure { setError(it.message ?: "Не удалось отправить сообщение") }
+                .onFailure {
+                    setError(it.message ?: appContext.getString(R.string.error_chat_send_failed))
+                }
         }
     }
 
@@ -164,7 +180,9 @@ class DurakViewModel @Inject constructor(
     private fun sendAction(action: GameAction) {
         viewModelScope.launch {
             runCatching { useCases.sendAction(action) }
-                .onFailure { setError(it.message ?: "Ошибка действия") }
+                .onFailure {
+                    setError(it.message ?: appContext.getString(R.string.error_action_failed))
+                }
         }
     }
 

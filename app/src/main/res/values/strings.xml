@@ -1,3 +1,72 @@
 <resources>
     <string name="app_name">Durak</string>
+
+    <!-- Entry screen -->
+    <string name="app_title">Durak</string>
+    <string name="entry_subtitle">Android client for durak_web</string>
+    <string name="server_url_label">Server URL</string>
+    <string name="player_name_label">Your name</string>
+    <string name="player_count_label">Number of players</string>
+    <string name="create_room">Create room</string>
+    <string name="or_separator">— or —</string>
+    <string name="room_code_label">Room code</string>
+    <string name="join_room">Join room</string>
+    <string name="reconnect_to_room">Return to last room</string>
+    <string name="server_hint">Emulator: ws://10.0.2.2:8080 · Device: ws://&lt;PC IP&gt;:8080</string>
+
+    <!-- Lobby -->
+    <string name="room_label">Room</string>
+    <string name="leave">Leave</string>
+    <string name="copy_code">Copy code</string>
+    <string name="players_count">Players %1$d/%2$d</string>
+    <string name="start_game">Start game</string>
+    <string name="waiting_for_host">Waiting for the host to start the game…</string>
+
+    <!-- Game -->
+    <string name="room_title">Room %1$s</string>
+    <string name="role_attacker">attacking</string>
+    <string name="role_defender">defending</string>
+    <string name="game_status">Deck: %1$d · Limit: %2$d/%3$d · Trump:</string>
+    <string name="table_empty">Table is empty</string>
+    <string name="defend">Defend</string>
+    <string name="draw">Draw</string>
+    <string name="you_are_durak">You are the fool</string>
+    <string name="you_won">You won</string>
+    <string name="attack">Attack</string>
+    <string name="take">Take</string>
+    <string name="throw_in">Throw in</string>
+    <string name="done">Done</string>
+    <string name="your_cards">Your cards (%1$d)</string>
+    <string name="card_action_hint">Select a card. To defend, tap “Defend” next to the attack.</string>
+    <string name="no_suit">—</string>
+
+    <!-- Players -->
+    <string name="player_you_suffix">(you)</string>
+    <string name="player_host_badge">★</string>
+    <string name="player_offline">offline</string>
+    <string name="card_back">Card back</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Room chat</string>
+    <string name="chat_empty">No messages yet</string>
+    <string name="chat_input_label">Message</string>
+    <string name="chat_send">Send</string>
+
+    <!-- Errors -->
+    <string name="error_enter_name">Enter your name</string>
+    <string name="error_enter_name_and_code">Enter your name and room code</string>
+    <string name="error_no_saved_session">No saved session found</string>
+    <string name="error_connect_failed">Failed to connect</string>
+    <string name="error_reconnect_failed">Failed to restore session</string>
+    <string name="error_start_failed">Failed to start the game</string>
+    <string name="error_chat_send_failed">Failed to send message</string>
+    <string name="error_action_failed">Action failed</string>
+    <string name="error_connection">Connection error</string>
+    <string name="error_no_connection">Not connected to the server</string>
+
+    <!-- Plurals -->
+    <plurals name="card">
+        <item quantity="one">card</item>
+        <item quantity="other">cards</item>
+    </plurals>
 </resources>

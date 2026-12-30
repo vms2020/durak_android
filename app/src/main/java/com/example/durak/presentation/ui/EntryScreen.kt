@@ -21,8 +21,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.durak.R
 import com.example.durak.presentation.DurakUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,12 +47,12 @@ fun EntryScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Подкидной дурак",
+            text = stringResource(R.string.app_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "Android-клиент для durak_web",
+            text = stringResource(R.string.entry_subtitle),
             style = MaterialTheme.typography.bodyMedium
         )
 
@@ -58,7 +60,7 @@ fun EntryScreen(
             value = state.serverUrl,
             onValueChange = onServerUrlChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Адрес сервера") },
+            label = { Text(stringResource(R.string.server_url_label)) },
             singleLine = true
         )
 
@@ -66,12 +68,12 @@ fun EntryScreen(
             value = state.name,
             onValueChange = onNameChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Ваше имя") },
+            label = { Text(stringResource(R.string.player_name_label)) },
             singleLine = true
         )
 
         Text(
-            text = "Количество игроков",
+            text = stringResource(R.string.player_count_label),
             style = MaterialTheme.typography.titleSmall
         )
 
@@ -96,12 +98,12 @@ fun EntryScreen(
                     strokeWidth = 2.dp
                 )
             } else {
-                Text("Создать комнату")
+                Text(stringResource(R.string.create_room))
             }
         }
 
         Text(
-            text = "— или —",
+            text = stringResource(R.string.or_separator),
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
 
@@ -109,7 +111,7 @@ fun EntryScreen(
             value = state.roomCodeInput,
             onValueChange = onRoomCodeChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Код комнаты") },
+            label = { Text(stringResource(R.string.room_code_label)) },
             singleLine = true
         )
 
@@ -118,7 +120,7 @@ fun EntryScreen(
             enabled = !state.isConnecting,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Войти в комнату")
+            Text(stringResource(R.string.join_room))
         }
 
         if (state.hasSavedSession) {
@@ -127,12 +129,12 @@ fun EntryScreen(
                 enabled = !state.isConnecting,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Вернуться в прошлую комнату")
+                Text(stringResource(R.string.reconnect_to_room))
             }
         }
 
         Text(
-            text = "Эмулятор: ws://10.0.2.2:8080 · устройство: ws://<IP-компьютера>:8080",
+            text = stringResource(R.string.server_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

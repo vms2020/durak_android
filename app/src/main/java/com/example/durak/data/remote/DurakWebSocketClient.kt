@@ -1,7 +1,10 @@
 package com.example.durak.data.remote
 
+import android.content.Context
+import com.example.durak.R
 import com.example.durak.data.mapper.toDomain
 import com.example.durak.domain.model.ServerEvent
+import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
 import io.ktor.client.plugins.websocket.webSocket
@@ -17,7 +20,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-//import kotlinx.serialization.json.content
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -27,7 +29,8 @@ import javax.inject.Singleton
 @Singleton
 class DurakWebSocketClient @Inject constructor(
     private val client: HttpClient,
-    private val json: Json
+    private val json: Json,
+    @ApplicationContext private val appContext: Context
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -63,7 +66,9 @@ class DurakWebSocketClient @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 _events.emit(
-                    ServerEvent.Error(e.message ?: "Ошибка соединения")
+                    ServerEvent.Error(
+                        e.message ?: appContext.getString(R.string.error_connection)
+                    )
                 )
             } finally {
                 session = null
@@ -72,7 +77,8 @@ class DurakWebSocketClient @Inject constructor(
     }
 
     suspend fun send(command: ClientWire) {
-        val active = session ?: error("Нет соединения с сервером")
+        val active = session
+            ?: error(appContext.getString(R.string.error_no_connection))
         active.send(
             Frame.Text(
                 json.encodeToString(ClientWire.serializer(), command)
