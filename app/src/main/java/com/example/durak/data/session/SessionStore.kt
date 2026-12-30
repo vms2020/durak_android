@@ -8,6 +8,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
+import androidx.core.content.edit
 
 @Serializable
 data class StoredSession(
@@ -31,12 +32,12 @@ class SessionStore @Inject constructor(
 ) {
 
     fun save(session: StoredSession) {
-        preferences.edit()
-            .putString(
+        preferences.edit {
+            putString(
                 KEY_SESSION,
                 json.encodeToString(StoredSession.serializer(), session)
             )
-            .apply()
+        }
     }
 
     fun load(): StoredSession? {
@@ -47,10 +48,20 @@ class SessionStore @Inject constructor(
     }
 
     fun clear() {
-        preferences.edit().remove(KEY_SESSION).apply()
+        preferences.edit { remove(KEY_SESSION) }
     }
+
+    fun savePlayerName(name: String) {
+        preferences.edit {
+            putString(KEY_PLAYER_NAME, name.trim())
+        }
+    }
+
+    fun loadPlayerName(): String? =
+        preferences.getString(KEY_PLAYER_NAME, null)?.takeIf { it.isNotBlank() }
 
     private companion object {
         const val KEY_SESSION = "session"
+        const val KEY_PLAYER_NAME = "player_name"
     }
 }

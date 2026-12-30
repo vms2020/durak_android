@@ -19,10 +19,12 @@ class DurakViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val savedSession = useCases.loadSession()
+    private val savedName = useCases.loadPlayerName()
 
     private val _uiState = MutableStateFlow(
         DurakUiState(
             serverUrl = savedSession?.serverUrl ?: DEFAULT_SERVER_URL,
+            name = savedName.orEmpty(),
             hasSavedSession = savedSession != null
         )
     )
@@ -37,8 +39,10 @@ class DurakViewModel @Inject constructor(
     fun onServerUrlChange(value: String) =
         _uiState.update { it.copy(serverUrl = value) }
 
-    fun onNameChange(value: String) =
+    fun onNameChange(value: String) {
         _uiState.update { it.copy(name = value) }
+        useCases.savePlayerName(value)               // ← сохраняем на каждое изменение
+    }
 
     fun onCapacityChange(value: Int) =
         _uiState.update { it.copy(capacity = value) }
@@ -49,6 +53,7 @@ class DurakViewModel @Inject constructor(
     fun createRoom() {
         val state = _uiState.value
         if (state.name.isBlank()) return setError("Введите имя")
+        useCases.savePlayerName(state.name)
         _uiState.update { it.copy(isConnecting = true, error = null) }
         viewModelScope.launch {
             runCatching {

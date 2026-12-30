@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -84,13 +85,6 @@ fun GameScreen(
                 }
             }
 
-//        Text(
-//            text = "Колода: ${game.deckCount} · " +
-//                "Козырь: ${game.trumpSuit ?: "—"} · " +
-//                "Лимит: ${game.table.size}/${game.attackLimit}",
-//            style = MaterialTheme.typography.bodySmall
-//        )
-
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -165,9 +159,10 @@ fun GameScreen(
             style = MaterialTheme.typography.titleMedium
         )
 
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             game.hand.forEach { card ->
                 PlayingCard(

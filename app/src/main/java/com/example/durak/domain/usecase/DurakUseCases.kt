@@ -1,5 +1,6 @@
 package com.example.durak.domain.usecase
 
+import com.example.durak.data.session.SessionStore
 import com.example.durak.domain.model.ClientCommand
 import com.example.durak.domain.model.GameAction
 import com.example.durak.domain.model.ServerEvent
@@ -11,7 +12,8 @@ import javax.inject.Singleton
 
 @Singleton
 class DurakUseCases @Inject constructor(
-    private val repository: DurakRepository
+    private val repository: DurakRepository,
+    private val sessionStore: SessionStore
 ) {
 
     fun observeEvents(): Flow<ServerEvent> = repository.events
@@ -53,4 +55,8 @@ class DurakUseCases @Inject constructor(
 
     suspend fun leave() =
         repository.send(ClientCommand.Leave)
+
+    fun loadPlayerName(): String? = sessionStore.loadPlayerName()
+
+    fun savePlayerName(name: String) = sessionStore.savePlayerName(name)
 }
